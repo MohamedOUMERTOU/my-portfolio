@@ -1,7 +1,7 @@
 # React Developer Portfolio template
 ### Preview ( Dark Mode )
 
-<img src="/preview.gif" alt="preview" width="600px" />
+
 
 ## Follow Below instructions to add your deatils in the portfolio.
 
