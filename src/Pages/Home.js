@@ -41,6 +41,9 @@ function useTypewriter(words) {
   return text;
 }
 
+const primaryButton =
+  "inline-flex items-center gap-2 rounded-xl bg-gradient px-7 py-3 font-semibold text-white shadow-lg shadow-purple-500/30 transition hover:-translate-y-0.5 hover:shadow-purple-500/50";
+
 // Floating code tags orbiting the portrait
 const chips = [
   { label: "<React />", className: "-left-10 md:-left-16 top-6", delay: "0s" },
@@ -50,7 +53,7 @@ const chips = [
 ];
 
 function Home() {
-  const { name, tagline, roles, yearsOfExperience, img, cv } = personalDetails;
+  const { name, tagline, roles, yearsOfExperience, img, cv, openToWork } = personalDetails;
   const { t, tr } = useLanguage();
   const role = useTypewriter(tr(roles));
   const pageRef = useRef();
@@ -91,16 +94,18 @@ function Home() {
   return (
     <main
       ref={pageRef}
-      className="container mx-auto max-width min-h-[calc(100vh-5rem)] flex flex-col-reverse md:flex-row items-center justify-center md:justify-between gap-16 pt-16 md:pt-0 pb-28"
+      className="container mx-auto max-width min-h-[calc(100vh-5rem)] flex flex-col-reverse md:flex-row items-center justify-center md:justify-between gap-16 pt-16 md:pt-0 pb-16"
     >
       <div className="max-w-2xl">
-        <span className="hero-reveal glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-dark-heading dark:text-light-heading">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+        {openToWork && (
+          <span className="hero-reveal glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-dark-heading dark:text-light-heading">
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+            </span>
+            {t("home.available")}
           </span>
-          {t("home.available")}
-        </span>
+        )}
 
         <p className="hero-reveal pt-6 font-heading text-lg md:text-2xl font-medium text-dark-content dark:text-light-content">
           {t("home.greeting")}
@@ -109,7 +114,8 @@ function Home() {
           {name}
         </h1>
 
-        <p className="hero-reveal mt-2 font-mono text-base md:text-xl text-dark-heading dark:text-light-heading" aria-label={tr(tagline)}>
+        <p className="hero-reveal mt-2 font-mono text-base md:text-xl text-dark-heading dark:text-light-heading">
+          <span className="sr-only">{tr(tagline)}</span>
           <span className="text-sky-500" aria-hidden="true">&gt; </span>
           <span className="caret" aria-hidden="true">{role}</span>
         </p>
@@ -117,16 +123,18 @@ function Home() {
         <p className="hero-reveal text-content pt-5 text-base md:text-lg max-w-xl">{t("home.intro")}</p>
 
         <div className="hero-reveal flex flex-wrap items-center gap-4 pt-8">
-          <a
-            href={cv}
-            download="CV-OUMERTOU-MOHAMED.pdf"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient px-7 py-3 font-semibold text-white shadow-lg shadow-purple-500/30 transition hover:-translate-y-0.5 hover:shadow-purple-500/50"
-          >
-            <svg className="h-5 w-5 fill-white" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM5 18h14v2H5v-2Z" />
-            </svg>
-            {t("home.downloadCv")}
-          </a>
+          {cv ? (
+            <a href={cv} download className={primaryButton}>
+              <svg className="h-5 w-5 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM5 18h14v2H5v-2Z" />
+              </svg>
+              {t("home.downloadCv")}
+            </a>
+          ) : (
+            <Link to="/contact" className={primaryButton}>
+              {t("home.contactMe")}
+            </Link>
+          )}
           <Link
             to="/projects"
             className="glass group inline-flex items-center gap-2 rounded-xl px-7 py-3 font-semibold text-dark-heading dark:text-light-heading transition hover:-translate-y-0.5"
