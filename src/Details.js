@@ -1,6 +1,5 @@
 // All portfolio content lives in this file.
 // Texts written as { en, fr } are translated by the language switch.
-// Lines marked "REVIEW:" need information only the owner can confirm.
 
 // Logo image
 import logogradient from "./assets/logo.svg";
@@ -35,10 +34,9 @@ export const personalDetails = {
   },
   yearsOfExperience: 4,
   img: profile,
-  // REVIEW: the CV file is not in the repository. Add it as public/CV-OUMERTOU-MOHAMED.pdf, then set
-  // cv: `${process.env.PUBLIC_URL}/CV-OUMERTOU-MOHAMED.pdf` to show the "Download CV" button again.
-  cv: null,
-  // REVIEW: shown as a badge in the home hero — remove it if you are not currently looking.
+  // CV file placed in the public folder (set to null to hide the "Download CV" button)
+  cv: `${process.env.PUBLIC_URL}/CV-OUMERTOU-MOHAMED.pdf`,
+  // Shows the "Available for new opportunities" badge in the home hero
   openToWork: true,
   about: {
     en: [
@@ -73,7 +71,7 @@ export const socialMediaUrl = {
 // Enter your Work Experience here
 export const workDetails = [
   {
-    Position: { en: "Development & AI Engineer", fr: "Ingénieur Développement & IA" },
+    Position: { en: "Software Design & Development Engineer", fr: "Ingénieur Conception & Développement Logiciel" },
     Company: "ORSYS",
     Location: "Rabat",
     Type: { en: "Full Time", fr: "Temps plein" },
@@ -98,7 +96,7 @@ export const workDetails = [
     },
   },
   {
-    Position: { en: "Development Engineer", fr: "Ingénieur Développement" },
+    Position: { en: "Software Development Engineer", fr: "Ingénieur Développement Logiciel" },
     Company: "Monark IT",
     Location: "Marrakech",
     Type: { en: "Full Time", fr: "Temps plein" },
@@ -203,8 +201,7 @@ export const projectDetails = [
       en: "Electronic Document Management (EDM)",
       fr: "Gestion Électronique des Documents (GED)",
     },
-    // REVIEW: company or context of this project (not stated anywhere yet).
-    context: null,
+    context: "ORSYS",
     image: gedImage,
     description: {
       en: "Web platform to digitize, store, organize and search business documents.",
@@ -226,8 +223,10 @@ export const projectDetails = [
         "Stockage objet des fichiers (MinIO)",
       ],
     },
-    // REVIEW: describe your own role on this project (e.g. which parts you built).
-    contribution: null,
+    contribution: {
+      en: "Full stack development: React frontend and Spring Boot backend.",
+      fr: "Développement full stack : frontend React et backend Spring Boot.",
+    },
     techstack: "React, Spring Boot, PostgreSQL, MinIO, Docker, Nginx",
   },
   {
@@ -256,8 +255,7 @@ export const projectDetails = [
       en: "Developed backend services and REST APIs with Java / Spring Boot.",
       fr: "Développement de services backend et d'API REST en Java / Spring Boot.",
     },
-    // REVIEW: confirm React and Angular were used on this project specifically.
-    techstack: "Java, Spring Boot, Oracle, PL/SQL, React, Angular",
+    techstack: "Java, Spring Boot, Spring Data JPA, Hibernate, Oracle, PL/SQL",
   },
   {
     title: { en: "Local AI OCR Pipeline", fr: "Pipeline OCR IA local" },
@@ -312,8 +310,8 @@ export const projectDetails = [
     techstack: "Python, Django, Rasa, NLU/NLP",
   },
 ];
-// REVIEW: none of these projects has a public GitHub repository or live demo yet. Add
-// githubLink / previewLink to a project above when one exists, and the card will show it.
+// None of these projects has a public repository or live demo; add githubLink / previewLink
+// to a project above when one exists and the card will show it.
 
 // Enter your Contact Details here
 export const contactDetails = {
