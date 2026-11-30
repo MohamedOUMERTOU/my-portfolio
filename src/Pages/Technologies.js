@@ -39,7 +39,7 @@ function Technologies() {
   }, []);
 
   return (
-    <main ref={pageRef} className="container mx-auto max-width pt-10 pb-24 overflow-hidden">
+    <main ref={pageRef} className="container mx-auto max-width pt-10 pb-16 overflow-hidden">
       <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-6">
         <div>
           <h1 className="section-title tech-title">{t("tech.title")}</h1>
@@ -69,8 +69,7 @@ function Technologies() {
                     <img
                       className="h-10 w-10 md:h-12 md:w-12 transition duration-300 group-hover:scale-110 group-hover:rotate-6"
                       src={img}
-                      title={name}
-                      alt={name}
+                      alt=""
                       loading="lazy"
                       onError={(e) => (e.currentTarget.style.visibility = "hidden")}
                     />

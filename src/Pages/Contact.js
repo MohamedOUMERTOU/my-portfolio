@@ -72,7 +72,7 @@ function Contact() {
   };
 
   return (
-    <main className="container mx-auto max-width pt-10 pb-24">
+    <main className="container mx-auto max-width pt-10 pb-16">
       <section className="text-center">
         <span className="inline-block rounded-full bg-sky-100 dark:bg-dark-card px-4 py-1 text-xs font-medium uppercase tracking-widest text-sky-600 dark:text-sky-400">
           {t("contact.badge")}
@@ -140,6 +140,7 @@ function Contact() {
                 className={inputClass}
                 type="text"
                 name="name"
+                autoComplete="name"
                 placeholder={t("contact.namePlaceholder")}
                 value={form.name}
                 onChange={handleChange}
@@ -155,6 +156,7 @@ function Contact() {
                 className={inputClass}
                 type="email"
                 name="email"
+                autoComplete="email"
                 placeholder={t("contact.emailPlaceholder")}
                 value={form.email}
                 onChange={handleChange}
@@ -198,16 +200,16 @@ function Contact() {
           >
             {status === "sending" ? t("contact.sending") : t("contact.send")}
           </button>
-          {status === "success" && (
-            <p className="rounded-lg bg-greenbg px-4 py-3 text-green-text">
-              {t("contact.success")}
-            </p>
-          )}
-          {status === "error" && (
-            <p className="rounded-lg bg-red-100 px-4 py-3 text-red-600">
-              {t("contact.error")}
-            </p>
-          )}
+          <div aria-live="polite">
+            {status === "success" && (
+              <p className="rounded-lg bg-greenbg px-4 py-3 text-green-text">{t("contact.success")}</p>
+            )}
+            {status === "error" && (
+              <p role="alert" className="rounded-lg bg-red-100 px-4 py-3 text-red-700">
+                {t("contact.error")}
+              </p>
+            )}
+          </div>
         </form>
       </section>
     </main>

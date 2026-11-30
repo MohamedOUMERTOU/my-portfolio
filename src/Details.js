@@ -1,7 +1,9 @@
-// Enter all your detials in this file
-// Logo images
+// All portfolio content lives in this file.
+// Texts written as { en, fr } are translated by the language switch.
+// Lines marked "REVIEW:" need information only the owner can confirm.
+
+// Logo image
 import logogradient from "./assets/logo.svg";
-import logo from "./assets/logo2.svg";
 // Profile Image
 import profile from "./assets/profile.jpg";
 // Project Images
@@ -17,35 +19,48 @@ const icon = (name, variant = "original") =>
 // Logos
 export const logos = {
   logogradient: logogradient,
-  logo: logo,
 };
 
-// Enter your Personal Details here
-// Texts written as { en, fr } are translated automatically by the language switch
+// Personal details
 export const personalDetails = {
   name: "OUMERTOU Mohamed",
   tagline: {
-    en: "Full Stack Developer & AI Engineer",
-    fr: "Développeur Full Stack & Ingénieur IA",
+    en: "Full Stack Developer · Java / Spring Boot & React",
+    fr: "Développeur Full Stack · Java / Spring Boot & React",
   },
   // Roles typed one after another in the home hero
   roles: {
-    en: ["Full Stack Developer", "AI Engineer", "Spring Boot & React Specialist", "Local LLM Tinkerer"],
-    fr: ["Développeur Full Stack", "Ingénieur IA", "Spécialiste Spring Boot & React", "Passionné de LLM locaux"],
+    en: ["Full Stack Developer", "Java & Spring Boot", "React & TypeScript", "Applied AI & local LLMs"],
+    fr: ["Développeur Full Stack", "Java & Spring Boot", "React & TypeScript", "IA appliquée & LLM locaux"],
   },
   yearsOfExperience: 4,
   img: profile,
-  // CV file placed in the public folder
-  cv: `${process.env.PUBLIC_URL}/CV-OUMERTOU-MOHAMED.pdf`,
+  // REVIEW: the CV file is not in the repository. Add it as public/CV-OUMERTOU-MOHAMED.pdf, then set
+  // cv: `${process.env.PUBLIC_URL}/CV-OUMERTOU-MOHAMED.pdf` to show the "Download CV" button again.
+  cv: null,
+  // REVIEW: shown as a badge in the home hero — remove it if you are not currently looking.
+  openToWork: true,
   about: {
-    en: `Full Stack Developer with more than 4 years of experience in JavaScript (React.js, Node.js),
-Java (Spring Boot) and Python (Django). Hands-on experience with Docker, Nginx and MinIO, relational
-databases (PostgreSQL, Oracle PL/SQL) and automated testing (Playwright). Interested in applied AI:
-AI agents, local LLMs (Ollama) and automation with n8n.`,
-    fr: `Développeur Full Stack avec plus de 4 ans d'expérience en JavaScript (React.js, Node.js),
-Java (Spring Boot) et Python (Django). Pratique concrète de Docker, Nginx et MinIO, de bases de données
-relationnelles (PostgreSQL, Oracle PL/SQL) et de tests automatisés (Playwright). Intéressé par l'IA
-appliquée : agents IA, LLM locaux (Ollama), automatisation avec n8n.`,
+    en: [
+      `Full Stack Developer with more than 4 years of experience building web applications and business
+software. On the backend I work with Java / Spring Boot and Python / Django to build REST APIs on top of
+relational databases (PostgreSQL, Oracle PL/SQL, MySQL). On the frontend I build interfaces with React.js
+and TypeScript.`,
+      `I also take care of what happens around the code: containerization with Docker and Nginx, object
+storage with MinIO, CI/CD and code quality (SonarQube), automated testing (Playwright, Cucumber), and
+the deployment and maintenance of applications.`,
+      `I'm interested in applied AI: AI agents, local LLMs (Ollama) and automation with n8n.`,
+    ],
+    fr: [
+      `Développeur Full Stack avec plus de 4 ans d'expérience dans la réalisation d'applications web et de
+logiciels métier. Côté backend, je développe des API REST en Java / Spring Boot et Python / Django sur des
+bases de données relationnelles (PostgreSQL, Oracle PL/SQL, MySQL). Côté frontend, je conçois des
+interfaces avec React.js et TypeScript.`,
+      `Je prends aussi en charge tout ce qui entoure le code : conteneurisation avec Docker et Nginx,
+stockage objet avec MinIO, CI/CD et qualité du code (SonarQube), tests automatisés (Playwright, Cucumber),
+ainsi que le déploiement et la maintenance des applications.`,
+      `Je m'intéresse à l'IA appliquée : agents IA, LLM locaux (Ollama) et automatisation avec n8n.`,
+    ],
   },
 };
 
@@ -166,10 +181,11 @@ export const techStackDetails = [
     ],
   },
   {
-    category: { en: "DevOps & Tools", fr: "DevOps & Outils" },
+    category: { en: "DevOps, CI/CD & Tools", fr: "DevOps, CI/CD & Outils" },
     items: [
       { name: "Docker", img: icon("docker") },
       { name: "Nginx", img: icon("nginx") },
+      { name: "GitHub Actions", img: icon("githubactions") },
       { name: "Git", img: icon("git") },
       { name: "GitHub", img: icon("github") },
       { name: "GitLab", img: icon("gitlab") },
@@ -178,60 +194,126 @@ export const techStackDetails = [
   },
 ];
 
-// Enter your Project Details here (image, previewLink and githubLink are optional)
+// Projects
+// Optional fields: context, features, contribution, previewLink, githubLink.
+// Images are illustrations (not screenshots) and are labelled as such on the cards.
 export const projectDetails = [
   {
     title: {
       en: "Electronic Document Management (EDM)",
       fr: "Gestion Électronique des Documents (GED)",
     },
+    // REVIEW: company or context of this project (not stated anywhere yet).
+    context: null,
     image: gedImage,
     description: {
-      en: `Web platform to digitize, store, organize and search business documents: folder tree,
-document versioning, metadata and full-text search, validation workflow, and user roles and
-access rights, with files kept in object storage.`,
-      fr: `Plateforme web pour numériser, stocker, classer et rechercher les documents métier :
-arborescence de dossiers, versionnage des documents, métadonnées et recherche plein texte,
-circuit de validation, gestion des rôles et droits d'accès, avec stockage objet des fichiers.`,
+      en: "Web platform to digitize, store, organize and search business documents.",
+      fr: "Plateforme web pour numériser, stocker, classer et rechercher les documents métier.",
     },
+    features: {
+      en: [
+        "Folder tree and document versioning",
+        "Metadata and full-text search",
+        "Validation workflow",
+        "User roles and access rights",
+        "Files kept in object storage (MinIO)",
+      ],
+      fr: [
+        "Arborescence de dossiers et versionnage des documents",
+        "Métadonnées et recherche plein texte",
+        "Circuit de validation",
+        "Gestion des rôles et droits d'accès",
+        "Stockage objet des fichiers (MinIO)",
+      ],
+    },
+    // REVIEW: describe your own role on this project (e.g. which parts you built).
+    contribution: null,
     techstack: "React, Spring Boot, PostgreSQL, MinIO, Docker, Nginx",
   },
   {
     title: { en: "Insurance Management ERP", fr: "ERP de gestion des assurances" },
+    context: "ORSYS",
     image: erpImage,
     description: {
-      en: `Backend services and REST APIs for an insurance ERP: modular architecture, data access
-with Spring Data JPA / Hibernate, validation, exception handling and standardized HTTP responses,
-backed by Oracle PL/SQL.`,
-      fr: `Services backend et API REST pour un ERP d'assurances : architecture modulaire, accès aux
-données via Spring Data JPA / Hibernate, validation, gestion des exceptions et réponses HTTP
-standardisées, avec Oracle PL/SQL.`,
+      en: "Backend services and REST APIs for an insurance management ERP.",
+      fr: "Services backend et API REST pour un ERP de gestion des assurances.",
     },
+    features: {
+      en: [
+        "Modular backend architecture",
+        "Data access with Spring Data JPA / Hibernate",
+        "Validation, exception handling and standardized HTTP responses",
+        "Oracle database with PL/SQL",
+      ],
+      fr: [
+        "Architecture backend modulaire",
+        "Accès aux données via Spring Data JPA / Hibernate",
+        "Validation, gestion des exceptions et réponses HTTP standardisées",
+        "Base de données Oracle avec PL/SQL",
+      ],
+    },
+    contribution: {
+      en: "Developed backend services and REST APIs with Java / Spring Boot.",
+      fr: "Développement de services backend et d'API REST en Java / Spring Boot.",
+    },
+    // REVIEW: confirm React and Angular were used on this project specifically.
     techstack: "Java, Spring Boot, Oracle, PL/SQL, React, Angular",
   },
   {
     title: { en: "Local AI OCR Pipeline", fr: "Pipeline OCR IA local" },
+    context: "ORSYS",
     image: ocrImage,
     description: {
-      en: `Document extraction pipeline running fully locally with vision models. Flow: file → base64
-→ prompt → API → structured JSON output.`,
-      fr: `Pipeline d'extraction de documents exécuté entièrement en local avec des modèles vision.
-Flux : fichier → base64 → prompt → API → sortie JSON structurée.`,
+      en: "Document extraction pipeline that runs fully locally with AI vision models.",
+      fr: "Pipeline d'extraction de documents exécuté entièrement en local avec des modèles vision IA.",
+    },
+    features: {
+      en: [
+        "Processing flow: file → base64 → prompt → API → JSON",
+        "Vision models served locally with Ollama",
+        "Structured JSON output",
+      ],
+      fr: [
+        "Flux de traitement : fichier → base64 → prompt → API → JSON",
+        "Modèles vision servis en local avec Ollama",
+        "Sortie JSON structurée",
+      ],
+    },
+    contribution: {
+      en: "Built the OCR pipeline.",
+      fr: "Réalisation du pipeline OCR.",
     },
     techstack: "Python, Ollama, Qwen2.5-VL, Llama 3.2 Vision",
   },
   {
     title: { en: "Intelligent Chatbot Platform", fr: "Plateforme de chatbots intelligents" },
+    context: "Monark IT",
     image: chatbotImage,
     description: {
-      en: `Django application integrating Rasa chatbots for intent detection and entity extraction,
-with dynamic conversational flows and custom actions.`,
-      fr: `Application Django intégrant des chatbots Rasa pour la détection des intentions et
-l'extraction d'entités, avec des flux conversationnels dynamiques et des actions personnalisées.`,
+      en: "Django application integrating intelligent chatbots built with Rasa.",
+      fr: "Application Django intégrant des chatbots intelligents réalisés avec Rasa.",
+    },
+    features: {
+      en: [
+        "Intent detection and entity extraction (NLU/NLP)",
+        "Dynamic conversational flows with advanced dialogue management",
+        "Custom actions",
+      ],
+      fr: [
+        "Détection des intentions et extraction d'entités (NLU/NLP)",
+        "Flux conversationnels dynamiques avec gestion avancée des dialogues",
+        "Actions personnalisées",
+      ],
+    },
+    contribution: {
+      en: "Developed the Python / Django application and its Rasa chatbot integration.",
+      fr: "Développement de l'application Python / Django et de l'intégration des chatbots Rasa.",
     },
     techstack: "Python, Django, Rasa, NLU/NLP",
   },
 ];
+// REVIEW: none of these projects has a public GitHub repository or live demo yet. Add
+// githubLink / previewLink to a project above when one exists, and the card will show it.
 
 // Enter your Contact Details here
 export const contactDetails = {

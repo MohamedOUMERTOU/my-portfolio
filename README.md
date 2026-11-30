@@ -1,53 +1,66 @@
-# React Developer Portfolio template
-### Preview ( Dark Mode )
+# OUMERTOU Mohamed — Developer Portfolio
 
-<img src="/preview.gif" alt="preview" width="600px" />
+Personal portfolio of **OUMERTOU Mohamed**, Full Stack Developer working with Java / Spring Boot, React and TypeScript, Python, REST APIs, SQL databases, Docker and CI/CD.
 
-## Follow Below instructions to add your deatils in the portfolio.
+**Live site:** https://mohamedoumertou.github.io/my-portfolio/
 
-### Change and customize every section according to your need, All you need to do is edit `/src/Details.js`
+## Features
 
-#### Open `/src/Details.js` & modify it as per your need.
+- Pages: Home, About (profile, professional experience, education), Skills, Projects, Contact
+- English / French interface with a language switch (saved in `localStorage`, defaults to the browser language)
+- Light and dark themes that follow the system setting
+- Responsive layout for mobile, tablet and desktop
+- Contact form that sends through [Formspree](https://formspree.io) when an endpoint is set, or opens the visitor's email client otherwise
+- Animations that turn off when the visitor has "reduce motion" enabled
+- Accessibility: skip link, visible keyboard focus, labelled navigation, live status messages on the form
+- SEO: page titles per route, meta description, Open Graph tags, favicon
 
-```javascript
-/ Enter your Personal Details here
-export const personalDetails = {
-  name: "Pavan MG",
-  tagline: "I build things for web",
-  img: profile,
-  about: `Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-  Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
-  when an unknown printer took a galley of type and scrambled it to make a type specimen book.`,
-};
+## Tech stack
 
-// Enter your Social Media URLs here
-export const socialMediaUrl = {
-  linkdein: "https://www.linkedin.com/",
-  github: "https://www.github.com/",
-  twitter: "https://twitter.com/",
-  instagram: "https://www.instagram.com/",
-};
+- [React 18](https://react.dev) with [Create React App](https://create-react-app.dev)
+- [React Router 6](https://reactrouter.com)
+- [Tailwind CSS 3](https://tailwindcss.com)
+- [GSAP](https://gsap.com) for entrance animations
+- [Jest](https://jestjs.io) and [Testing Library](https://testing-library.com) for tests
+- SonarQube analysis through GitHub Actions (`.github/workflows/sonar.yml`)
 
-// Enter your Work Experience here
-export const workDetails = [
-  {
-    Position: "Frontend Web Developer",
-    Company: `Company Name here`,
-    Location: "Bengaluru",
-    Type: "Full Time",
-    Duration: "Sep 2021 - Dec 2021",
-  }
-];
+## Getting started
 
-// Enter your Education Details here
-export const eduDetails = { ... };
+Requires Node.js 18 or later.
 
-// Tech Stack and Tools
-export const techStackDetails = { ... };
+```bash
+npm install
+npm start        # development server on http://localhost:3000/my-portfolio
+npm test         # run the test suite
+npm run build    # production build in /build
+npm run deploy   # build and publish to GitHub Pages
+```
 
-// Enter your Project Details here
-export const projectDetails = [ ... ];
+## Editing the content
 
-// Enter your Contact Details here
-export const contactDetails = { ... };
+All content (profile, experience, education, skills, projects, contact details) lives in [`src/Details.js`](src/Details.js). Text written as `{ en, fr }` is translated by the language switch; interface labels live in [`src/i18n/translations.js`](src/i18n/translations.js).
+
+Projects accept these fields:
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title`, `description`, `techstack` | yes | `techstack` is a comma-separated string |
+| `image` | no | Shown with an "Illustration" label |
+| `context` | no | Company or context, e.g. `"ORSYS"` |
+| `features` | no | List of key features |
+| `contribution` | no | Your role on the project |
+| `githubLink`, `previewLink` | no | Buttons appear only when set |
+
+To show the **Download CV** button, add the PDF as `public/CV-OUMERTOU-MOHAMED.pdf` and set `cv` in `personalDetails`.
+
+## Project structure
+
+```
+public/            index.html (meta tags), favicon, Open Graph image
+src/
+  Details.js       all portfolio content
+  App.js           routes, page titles, page transition
+  Components/      Header, Footer, Project, Work, TiltCard, TechSphere
+  Pages/           Home, About, Technologies (Skills), Projects, Contact
+  i18n/            language context and UI translations
 ```
