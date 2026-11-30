@@ -24,79 +24,86 @@ export const logos = {
 export const personalDetails = {
   name: "OUMERTOU Mohamed",
   tagline: {
-    en: "Full Stack Developer · Java / Spring Boot & React",
-    fr: "Développeur Full Stack · Java / Spring Boot & React",
+    en: "Full Stack Software Engineer · Java / Spring Boot & React",
+    fr: "Ingénieur Full Stack · Java / Spring Boot & React",
   },
   // Roles typed one after another in the home hero
   roles: {
-    en: ["Full Stack Developer", "Java & Spring Boot", "React & TypeScript", "Applied AI & local LLMs"],
-    fr: ["Développeur Full Stack", "Java & Spring Boot", "React & TypeScript", "IA appliquée & LLM locaux"],
+    en: ["Full Stack Software Engineer", "Java & Spring Boot", "React & TypeScript", "Applied AI & local LLMs"],
+    fr: ["Ingénieur Full Stack", "Java & Spring Boot", "React & TypeScript", "IA appliquée & LLM locaux"],
   },
+  // Core technologies listed in the home hero
+  coreStack: ["Java", "Spring Boot", "React", "TypeScript", "Python", "SQL", "Docker"],
   yearsOfExperience: 4,
   img: profile,
-  // CV file placed in the public folder (set to null to hide the "Download CV" button)
-  cv: `${process.env.PUBLIC_URL}/CV-OUMERTOU-MOHAMED.pdf`,
+  // CV per language, in the public folder (set cv to null to hide the "Download CV" button)
+  cv: {
+    en: `${process.env.PUBLIC_URL}/CV-OUMERTOU-MOHAMED-EN.pdf`,
+    fr: `${process.env.PUBLIC_URL}/CV-OUMERTOU-MOHAMED-FR.pdf`,
+  },
   // Shows the "Available for new opportunities" badge in the home hero
   openToWork: true,
   about: {
     en: [
       `Full Stack Developer with more than 4 years of experience building web applications and business
-software. On the backend I work with Java / Spring Boot and Python / Django to build REST APIs on top of
+software, mainly for the insurance sector. On the backend I work with Java / Spring Boot and Python / Django to build REST APIs on top of
 relational databases (PostgreSQL, Oracle PL/SQL, MySQL). On the frontend I build interfaces with React.js
 and TypeScript.`,
       `I also take care of what happens around the code: containerization with Docker and Nginx, object
 storage with MinIO, CI/CD and code quality (SonarQube), automated testing (Playwright, Cucumber), and
-the deployment and maintenance of applications.`,
-      `I'm interested in applied AI: AI agents, local LLMs (Ollama) and automation with n8n.`,
+the deployment, maintenance and technical support of applications.`,
+      `I have worked on document management and OCR projects, and I'm interested in applied AI: AI agents, local LLMs (Ollama) and automation with n8n.`,
     ],
     fr: [
       `Développeur Full Stack avec plus de 4 ans d'expérience dans la réalisation d'applications web et de
-logiciels métier. Côté backend, je développe des API REST en Java / Spring Boot et Python / Django sur des
+logiciels métier, principalement pour le secteur de l'assurance. Côté backend, je développe des API REST en Java / Spring Boot et Python / Django sur des
 bases de données relationnelles (PostgreSQL, Oracle PL/SQL, MySQL). Côté frontend, je conçois des
 interfaces avec React.js et TypeScript.`,
       `Je prends aussi en charge tout ce qui entoure le code : conteneurisation avec Docker et Nginx,
 stockage objet avec MinIO, CI/CD et qualité du code (SonarQube), tests automatisés (Playwright, Cucumber),
-ainsi que le déploiement et la maintenance des applications.`,
-      `Je m'intéresse à l'IA appliquée : agents IA, LLM locaux (Ollama) et automatisation avec n8n.`,
+ainsi que le déploiement, la maintenance et le support technique des applications.`,
+      `J'ai travaillé sur des projets de gestion documentaire et d'OCR, et je m'intéresse à l'IA appliquée : agents IA, LLM locaux (Ollama) et automatisation avec n8n.`,
     ],
   },
 };
 
-// Enter your Social Media URLs here
+// Social links
 export const socialMediaUrl = {
   linkdein: "https://www.linkedin.com/in/oumertou-mohamed/",
   github: "https://github.com/MohamedOUMERTOU",
 };
 
-// Enter your Work Experience here
+// Work experience (most recent first), consistent with the CV
 export const workDetails = [
   {
-    Position: { en: "Software Design & Development Engineer", fr: "Ingénieur Conception & Développement Logiciel" },
+    Position: { en: "Software Design & Development Engineer", fr: "Ingénieur Développement & Conception" },
     Company: "ORSYS",
     Location: "Rabat",
     Type: { en: "Full Time", fr: "Temps plein" },
     Duration: { en: "2023 - Present", fr: "2023 - Aujourd'hui" },
     Description: {
       en: [
-        "Built modern, responsive web interfaces with React.js, TypeScript and Angular, using reusable components (Ant Design, Radix UI, Tailwind CSS).",
-        "Managed global state with Context API and implemented internationalization (i18n) for 2 languages.",
-        "Developed backend services and REST APIs with Java / Spring Boot for an insurance management ERP, and with Python / Django for business applications.",
-        "Designed and administered Oracle, PostgreSQL and MySQL databases; wrote PL/SQL stored procedures, functions, triggers and packages.",
+        "Built responsive web interfaces with React.js, TypeScript and Angular, using reusable components (Ant Design, Radix UI, Tailwind CSS).",
+        "Developed Angular features: components, services, routing, reactive forms and API calls.",
+        "Managed global state with Context API, implemented internationalization (i18n) for 2 languages, and integrated REST APIs with centralized error handling and loading states.",
+        "Developed backend services and REST APIs with Java / Spring Boot for an insurance management ERP, and with Python / Django for business applications: modular architecture, Spring Data JPA / Hibernate, validation, exception handling and standardized HTTP responses.",
+        "Designed and administered Oracle, PostgreSQL and MySQL databases; wrote PL/SQL procedures, functions, triggers and packages; managed schemas, users, roles and access rights; wrote creation and migration scripts integrated into Spring Boot applications.",
         "Automated tests with Cucumber and Playwright; code quality analysis with SonarQube.",
         "Built a local OCR pipeline with AI vision models (Ollama — Qwen2.5-VL, Llama 3.2 Vision).",
       ],
       fr: [
-        "Conception d'interfaces web modernes et responsives avec React.js, TypeScript et Angular, à base de composants réutilisables (Ant Design, Radix UI, Tailwind CSS).",
-        "Gestion de l'état global avec Context API et mise en place de l'internationalisation (i18n) pour 2 langues.",
-        "Développement de services backend et d'API REST avec Java / Spring Boot pour un ERP de gestion des assurances, et avec Python / Django pour des applications métier.",
-        "Conception et administration de bases Oracle, PostgreSQL et MySQL ; procédures stockées, fonctions, triggers et packages PL/SQL.",
+        "Conception d'interfaces web responsives avec React.js, TypeScript et Angular, à base de composants réutilisables (Ant Design, Radix UI, Tailwind CSS).",
+        "Développement de fonctionnalités Angular : composants, services, routing, formulaires réactifs et appels API.",
+        "Gestion de l'état global avec Context API, internationalisation (i18n) pour 2 langues et intégration d'API REST avec gestion centralisée des erreurs et des états de chargement.",
+        "Développement de services backend et d'API REST en Java / Spring Boot pour un ERP de gestion des assurances, et en Python / Django pour des applications métier : architecture modulaire, Spring Data JPA / Hibernate, validation, gestion des exceptions et réponses HTTP standardisées.",
+        "Conception et administration de bases Oracle, PostgreSQL et MySQL ; procédures, fonctions, triggers et packages PL/SQL ; gestion des schémas, utilisateurs, rôles et droits d'accès ; scripts de création et de migration intégrés aux applications Spring Boot.",
         "Tests automatisés avec Cucumber et Playwright ; analyse de qualité du code avec SonarQube.",
         "Pipeline OCR local avec des modèles vision IA (Ollama — Qwen2.5-VL, Llama 3.2 Vision).",
       ],
     },
   },
   {
-    Position: { en: "Software Development Engineer", fr: "Ingénieur Développement Logiciel" },
+    Position: { en: "Software Development Engineer", fr: "Ingénieur Développement" },
     Company: "Monark IT",
     Location: "Marrakech",
     Type: { en: "Full Time", fr: "Temps plein" },
@@ -105,16 +112,18 @@ export const workDetails = [
       en: [
         "Developed a Python/Django application integrating intelligent chatbots with Rasa (NLU/NLP) for intent detection and entity extraction.",
         "Designed dynamic conversational flows with advanced dialogue management and custom actions.",
+        "Implemented and integrated NLU/NLP components to improve the understanding of user requests.",
       ],
       fr: [
         "Développement d'une application Python/Django intégrant des chatbots intelligents avec Rasa (NLU/NLP) pour la détection des intentions et l'extraction d'entités.",
         "Conception de flux conversationnels dynamiques avec gestion avancée des dialogues et intégration d'actions personnalisées.",
+        "Implémentation et intégration de composants NLU/NLP pour améliorer la compréhension des demandes utilisateurs.",
       ],
     },
   },
 ];
 
-// Enter your Education Details here
+// Education
 export const eduDetails = [
   {
     Position: {
@@ -138,19 +147,8 @@ export const eduDetails = [
   },
 ];
 
-// Tech Stack and Tools, grouped by category
+// Skills, grouped by area
 export const techStackDetails = [
-  {
-    category: "Backend",
-    items: [
-      { name: "Java", img: icon("java") },
-      { name: "Spring Boot", img: icon("spring") },
-      { name: "Python", img: icon("python") },
-      { name: "Django", img: icon("django", "plain") },
-      { name: "FastAPI", img: icon("fastapi") },
-      { name: "Node.js", img: icon("nodejs") },
-    ],
-  },
   {
     category: "Frontend",
     items: [
@@ -163,6 +161,17 @@ export const techStackDetails = [
     ],
   },
   {
+    category: "Backend",
+    items: [
+      { name: "Java", img: icon("java") },
+      { name: "Spring Boot", img: icon("spring") },
+      { name: "Python", img: icon("python") },
+      { name: "Django", img: icon("django", "plain") },
+      { name: "FastAPI", img: icon("fastapi") },
+      { name: "Node.js", img: icon("nodejs") },
+    ],
+  },
+  {
     category: { en: "Databases", fr: "Bases de données" },
     items: [
       { name: "Oracle", img: icon("oracle") },
@@ -171,23 +180,25 @@ export const techStackDetails = [
     ],
   },
   {
-    category: { en: "Testing & Quality", fr: "Tests & Qualité" },
-    items: [
-      { name: "Playwright", img: icon("playwright") },
-      { name: "Cucumber", img: icon("cucumber", "plain") },
-      { name: "SonarQube", img: icon("sonarqube") },
-    ],
-  },
-  {
-    category: { en: "DevOps, CI/CD & Tools", fr: "DevOps, CI/CD & Outils" },
+    category: { en: "DevOps & Deployment", fr: "DevOps & Déploiement" },
     items: [
       { name: "Docker", img: icon("docker") },
       { name: "Nginx", img: icon("nginx") },
       { name: "GitHub Actions", img: icon("githubactions") },
+    ],
+  },
+  {
+    category: { en: "Tools & Technologies", fr: "Outils & Technologies" },
+    items: [
       { name: "Git", img: icon("git") },
       { name: "GitHub", img: icon("github") },
       { name: "GitLab", img: icon("gitlab") },
       { name: "Jira", img: icon("jira") },
+      { name: "SonarQube", img: icon("sonarqube") },
+      { name: "Playwright", img: icon("playwright") },
+      { name: "Cucumber", img: icon("cucumber", "plain") },
+      { name: "Ollama", img: icon("ollama") },
+      { name: "n8n", img: icon("n8n") },
     ],
   },
 ];
@@ -262,24 +273,24 @@ export const projectDetails = [
     context: "ORSYS",
     image: ocrImage,
     description: {
-      en: "Document extraction pipeline that runs fully locally with AI vision models.",
-      fr: "Pipeline d'extraction de documents exécuté entièrement en local avec des modèles vision IA.",
+      en: "Local pipeline that uses AI vision models to extract structured data (JSON) from insurance documents, with no cloud dependency.",
+      fr: "Pipeline local utilisant des modèles de vision IA pour extraire automatiquement des données structurées (JSON) depuis des documents d'assurance, sans dépendance au cloud.",
     },
     features: {
       en: [
         "Processing flow: file → base64 → prompt → API → JSON",
-        "Vision models served locally with Ollama",
-        "Structured JSON output",
+        "Vision models served locally with Ollama: no data sent to the cloud",
+        "Structured JSON output from insurance documents",
       ],
       fr: [
         "Flux de traitement : fichier → base64 → prompt → API → JSON",
-        "Modèles vision servis en local avec Ollama",
-        "Sortie JSON structurée",
+        "Modèles vision servis en local avec Ollama : aucune donnée envoyée dans le cloud",
+        "Sortie JSON structurée à partir de documents d'assurance",
       ],
     },
     contribution: {
-      en: "Built the OCR pipeline.",
-      fr: "Réalisation du pipeline OCR.",
+      en: "Designed and built the OCR pipeline.",
+      fr: "Conception et réalisation du pipeline OCR.",
     },
     techstack: "Python, Ollama, Qwen2.5-VL, Llama 3.2 Vision",
   },
@@ -313,7 +324,7 @@ export const projectDetails = [
 // None of these projects has a public repository or live demo; add githubLink / previewLink
 // to a project above when one exists and the card will show it.
 
-// Enter your Contact Details here
+// Contact details
 export const contactDetails = {
   email: "med.oumertou@gmail.com",
   phone: "+212 6 38 54 85 81",
