@@ -34,6 +34,14 @@ function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the mobile menu with Escape
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (e) => e.key === "Escape" && setIsOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen]);
+
   const closeMenu = () => setIsOpen(false);
 
   const langSwitch = (
@@ -81,15 +89,15 @@ function Header() {
       }`}
     >
       <div className="container mx-auto max-width flex items-center justify-between py-3 md:py-4">
-        <NavLink to="/" onClick={closeMenu} className="flex items-center gap-3">
-          <img className="w-10 md:w-11" src={logos.logogradient} alt="logo" />
+        <NavLink to="/" onClick={closeMenu} className="flex items-center gap-3" aria-label={`${personalDetails.name} — ${t("nav.home")}`}>
+          <img className="h-10 w-10 md:h-11 md:w-11" src={logos.logogradient} alt="" width="44" height="44" />
           <span className="font-heading font-bold tracking-tight text-gradient text-lg hidden sm:inline">
             {personalDetails.name}
           </span>
         </NavLink>
 
         {/* Desktop navigation */}
-        <nav className="hidden lg:block">
+        <nav className="hidden lg:block" aria-label={t("nav.label")}>
           <ul className="flex items-center gap-1 rounded-full bg-white/60 dark:bg-dark-card/60 p-1 border border-slate-200/70 dark:border-slate-700/70">
             {navItems.map(({ to, key }) => (
               <li key={key}>
@@ -110,8 +118,9 @@ function Header() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          aria-label="Menu"
+          aria-label={t("nav.menu")}
           aria-expanded={isOpen}
+          aria-controls="mobile-menu"
           className="lg:hidden flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 dark:border-slate-700"
         >
           <div className="relative h-4 w-5">
@@ -124,11 +133,12 @@ function Header() {
 
       {/* Mobile navigation */}
       <div
+        id="mobile-menu"
         className={`lg:hidden overflow-hidden transition-all duration-300 ${
-          isOpen ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0"
+          isOpen ? "max-h-[28rem] opacity-100" : "max-h-0 opacity-0 invisible"
         }`}
       >
-        <nav className="container mx-auto max-width pb-5">
+        <nav className="container mx-auto max-width pb-5" aria-label={t("nav.label")}>
           <ul className="flex flex-col gap-1">
             {navItems.map(({ to, key }) => (
               <li key={key}>

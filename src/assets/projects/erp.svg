@@ -41,13 +41,13 @@
   <g font-size="11" fill="#94a3b8">
     <rect x="228" y="108" width="148" height="64" rx="10" fill="#1e293b"/>
     <text x="242" y="130">Policies</text>
-    <text x="242" y="158" fill="#f8fafc" font-size="20" font-weight="700">12,480</text>
+    <rect x="242" y="146" width="84" height="12" rx="6" fill="#475569"/>
     <rect x="390" y="108" width="148" height="64" rx="10" fill="#1e293b"/>
     <text x="404" y="130">Claims</text>
-    <text x="404" y="158" fill="#f8fafc" font-size="20" font-weight="700">1,326</text>
+    <rect x="404" y="146" width="64" height="12" rx="6" fill="#475569"/>
     <rect x="552" y="108" width="140" height="64" rx="10" fill="#1e293b"/>
     <text x="566" y="130">Premiums</text>
-    <text x="566" y="158" fill="#f8fafc" font-size="20" font-weight="700">4.2M</text>
+    <rect x="566" y="146" width="72" height="12" rx="6" fill="#475569"/>
   </g>
 
   <!-- bar chart -->
