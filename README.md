@@ -51,7 +51,7 @@ Projects accept these fields:
 | `contribution` | no | Your role on the project |
 | `githubLink`, `previewLink` | no | Buttons appear only when set |
 
-To show the **Download CV** button, add the PDF as `public/CV-OUMERTOU-MOHAMED.pdf` and set `cv` in `personalDetails`.
+The **Download CV** button serves `public/CV-OUMERTOU-MOHAMED.pdf`; replace that file to update the CV, or set `cv: null` in `personalDetails` to hide the button.
 
 ## Project structure
 
