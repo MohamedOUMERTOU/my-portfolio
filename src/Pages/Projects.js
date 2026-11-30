@@ -6,26 +6,14 @@ import { useLanguage } from "../i18n/LanguageContext";
 function Projects() {
   const { t } = useLanguage();
   return (
-    <main className="container mx-auto max-width pt-10 mb-20">
+    <main className="container mx-auto max-width pt-10 pb-16">
       <section>
-        <h1 className="section-title">
-          {t("projects.title")}
-        </h1>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10">
-          {React.Children.toArray(
-            projectDetails.map(
-              ({ title, image, description, techstack, previewLink, githubLink }) => (
-                <Project
-                  title={title}
-                  image={image}
-                  description={description}
-                  techstack={techstack}
-                  previewLink={previewLink}
-                  githubLink={githubLink}
-                />
-              )
-            )
-          )}
+        <h1 className="section-title">{t("projects.title")}</h1>
+        <p className="text-content pt-3 lg:max-w-2xl">{t("projects.subtitle")}</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-10">
+          {projectDetails.map((project, i) => (
+            <Project key={project.title.en ?? project.title} index={i} {...project} />
+          ))}
         </div>
       </section>
     </main>

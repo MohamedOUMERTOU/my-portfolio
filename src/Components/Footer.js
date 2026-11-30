@@ -1,15 +1,36 @@
 import React from "react";
+import { personalDetails, socialMediaUrl, contactDetails } from "../Details";
 import { useLanguage } from "../i18n/LanguageContext";
+
+const linkClass = "transition hover:text-sky-500";
 
 function Footer() {
   const { t } = useLanguage();
+  const { linkdein, github } = socialMediaUrl;
   return (
-    <footer className="container mx-auto py-2 fixed bottom-0 left-0 right-0 bg-slate-50/80 dark:bg-dark-mode/80 backdrop-blur border-t border-slate-200 dark:border-slate-800">
-      <p className="text-xs text-center text-slate-700 dark:text-slate-200 w-full">
-        {t("footer.designed")} <span className="font-medium">Oumertou Mohamed</span>{" "}
-        {t("footer.with")} <span className="text-sky-400 font-medium">{t("footer.play")}</span>{" "}
-        {t("footer.and")} <span className="text-sky-400 font-medium">{t("footer.coffee")}</span>
-      </p>
+    <footer className="border-t border-slate-200 dark:border-slate-800">
+      <div className="container mx-auto max-width flex flex-col sm:flex-row items-center justify-between gap-3 py-6 text-sm text-dark-content dark:text-light-content">
+        <p>
+          © {new Date().getFullYear()} {personalDetails.name} · {t("footer.rights")}
+        </p>
+        <ul className="flex items-center gap-5" aria-label={t("footer.links")}>
+          <li>
+            <a className={linkClass} href={linkdein} target="_blank" rel="noreferrer noopener">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a className={linkClass} href={github} target="_blank" rel="noreferrer noopener">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a className={linkClass} href={`mailto:${contactDetails.email}`}>
+              {t("contact.email")}
+            </a>
+          </li>
+        </ul>
+      </div>
     </footer>
   );
 }
