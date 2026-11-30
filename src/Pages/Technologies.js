@@ -56,7 +56,7 @@ function Technologies() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 pt-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 items-start gap-6 pt-12">
         {techStackDetails.map(({ category, items }) => (
           <section key={tr(category)} className="tech-category glass rounded-2xl p-6">
             <h2 className="font-heading text-lg md:text-xl font-bold text-dark-heading dark:text-light-heading">

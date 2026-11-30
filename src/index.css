@@ -98,19 +98,6 @@ body {
 }
 
 /* ---------- Home hero ---------- */
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-.ring-spin {
-  animation: spin-slow 8s linear infinite;
-}
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-.float-y {
-  animation: float-y 6s ease-in-out infinite;
-}
 @keyframes caret {
   50% { opacity: 0; }
 }
@@ -126,7 +113,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-in, .ring-spin, .float-y, .caret::after { animation: none; }
+  .page-in, .caret::after { animation: none; }
   .tilt-card { transform: none; }
 }
 

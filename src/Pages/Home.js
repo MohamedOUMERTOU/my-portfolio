@@ -44,16 +44,19 @@ function useTypewriter(words) {
 const primaryButton =
   "inline-flex items-center gap-2 rounded-xl bg-gradient px-7 py-3 font-semibold text-white shadow-lg shadow-purple-500/30 transition hover:-translate-y-0.5 hover:shadow-purple-500/50";
 
-// Floating code tags orbiting the portrait
+const secondaryButton =
+  "glass inline-flex items-center gap-2 rounded-xl px-7 py-3 font-semibold text-dark-heading dark:text-light-heading transition hover:-translate-y-0.5";
+
+// Code tags placed around the portrait
 const chips = [
-  { label: "<React />", className: "-left-10 md:-left-16 top-6", delay: "0s" },
-  { label: "@SpringBoot", className: "-right-8 md:-right-20 top-1/3", delay: "1.2s" },
-  { label: "{ AI · LLM }", className: "-left-4 md:-left-10 bottom-4", delay: "2.4s" },
-  { label: "docker compose up", className: "-right-2 md:-right-8 -bottom-6", delay: "0.6s" },
+  { label: "<React />", className: "-left-10 md:-left-16 top-6" },
+  { label: "@SpringBoot", className: "-right-8 md:-right-20 top-1/3" },
+  { label: "{ AI · LLM }", className: "-left-4 md:-left-10 bottom-4" },
+  { label: "docker compose up", className: "-right-2 md:-right-8 -bottom-6" },
 ];
 
 function Home() {
-  const { name, tagline, roles, yearsOfExperience, img, cv, openToWork } = personalDetails;
+  const { name, tagline, roles, coreStack, yearsOfExperience, img, cv, openToWork } = personalDetails;
   const { t, tr } = useLanguage();
   const role = useTypewriter(tr(roles));
   const pageRef = useRef();
@@ -122,9 +125,20 @@ function Home() {
 
         <p className="hero-reveal text-content pt-5 text-base md:text-lg max-w-xl">{t("home.intro")}</p>
 
+        <ul className="hero-reveal flex flex-wrap gap-2 pt-5 max-w-xl" aria-label={t("home.coreStack")}>
+          {coreStack.map((tech) => (
+            <li
+              key={tech}
+              className="rounded-full border border-slate-200 dark:border-slate-700 px-3 py-1 text-xs md:text-sm font-medium text-dark-heading dark:text-light-heading"
+            >
+              {tech}
+            </li>
+          ))}
+        </ul>
+
         <div className="hero-reveal flex flex-wrap items-center gap-4 pt-8">
           {cv ? (
-            <a href={cv} download className={primaryButton}>
+            <a href={tr(cv)} download className={primaryButton}>
               <svg className="h-5 w-5 fill-white" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM5 18h14v2H5v-2Z" />
               </svg>
@@ -135,9 +149,14 @@ function Home() {
               {t("home.contactMe")}
             </Link>
           )}
+          {cv && (
+            <Link to="/contact" className={secondaryButton}>
+              {t("home.contactMe")}
+            </Link>
+          )}
           <Link
             to="/projects"
-            className="glass group inline-flex items-center gap-2 rounded-xl px-7 py-3 font-semibold text-dark-heading dark:text-light-heading transition hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-1 px-2 py-3 font-semibold text-sky-600 dark:text-sky-400 hover:underline underline-offset-4"
           >
             {t("home.viewProjects")}
             <span className="transition group-hover:translate-x-1" aria-hidden="true">→</span>
@@ -159,24 +178,19 @@ function Home() {
       </div>
 
       <div className="hero-portrait relative md:min-w-fit md:mr-10 lg:mr-16">
-        <div className="float-y relative h-52 w-52 md:h-64 md:w-64 xl:h-72 xl:w-72">
-          <div
-            className="ring-spin absolute -inset-1.5 rounded-full"
-            style={{ background: "conic-gradient(from 0deg, #0ea5e9, #a855f7, #db2777, transparent 70%, #0ea5e9)" }}
-            aria-hidden="true"
-          />
-          <div className="absolute -inset-6 rounded-full bg-gradient opacity-30 blur-2xl" aria-hidden="true" />
+        <div className="relative h-52 w-52 md:h-64 md:w-64 xl:h-72 xl:w-72">
+          <div className="absolute -inset-1.5 rounded-full bg-gradient" aria-hidden="true" />
+          <div className="absolute -inset-6 rounded-full bg-gradient opacity-20 blur-2xl" aria-hidden="true" />
           <img
             className="relative h-full w-full rounded-full object-cover border-4 border-slate-50 dark:border-dark-mode"
             src={img}
-            alt={name}
+            alt={`${name}, Full Stack Developer`}
+            width="288"
+            height="288"
           />
-          {chips.map(({ label, className, delay }) => (
-            <span key={label} className={`hero-chip absolute ${className}`}>
-              <span
-                className="float-y glass block whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-[11px] md:text-xs font-medium text-dark-heading dark:text-light-heading shadow-lg shadow-purple-500/10"
-                style={{ animationDelay: delay }}
-              >
+          {chips.map(({ label, className }) => (
+            <span key={label} className={`hero-chip absolute ${className}`} aria-hidden="true">
+              <span className="glass block whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-[11px] md:text-xs font-medium text-dark-heading dark:text-light-heading shadow-lg shadow-purple-500/10">
                 {label}
               </span>
             </span>

@@ -52,3 +52,16 @@ test("language switch translates the interface", async () => {
   expect(within(nav).getByRole("link", { name: "Projets" })).toBeInTheDocument();
   expect(document.documentElement.lang).toBe("fr");
 });
+
+test("route pages served with a trailing slash (GitHub Pages) still work", () => {
+  renderAt("/about/");
+  expect(screen.getByRole("heading", { level: 1, name: "About Me" })).toBeInTheDocument();
+  expect(document.title).toMatch(/^About/);
+});
+
+test("download CV link matches the selected language", async () => {
+  renderAt("/");
+  expect(screen.getByRole("link", { name: /Download CV/ })).toHaveAttribute("href", expect.stringMatching(/-EN\.pdf$/));
+  await userEvent.click(screen.getAllByRole("button", { name: "Passer en français" })[0]);
+  expect(screen.getByRole("link", { name: /Télécharger mon CV/ })).toHaveAttribute("href", expect.stringMatching(/-FR\.pdf$/));
+});

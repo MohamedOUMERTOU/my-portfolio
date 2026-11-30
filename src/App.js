@@ -38,7 +38,8 @@ function AnimatedRoutes() {
     window.scrollTo(0, 0);
   }, [location.pathname]);
   useEffect(() => {
-    const key = routeTitles[location.pathname];
+    // Static route pages are served with a trailing slash (e.g. /about/)
+    const key = routeTitles[location.pathname.replace(/(.)\/$/, "$1")];
     const base = `${personalDetails.name} | Full Stack Developer`;
     document.title = key ? `${t(`nav.${key}`)} — ${base}` : base;
   }, [location.pathname, t]);
