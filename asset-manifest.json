@@ -1,19 +1,20 @@
 {
   "files": {
-    "main.css": "/my-portfolio/static/css/main.e8dee3bc.css",
-    "main.js": "/my-portfolio/static/js/main.04418bed.js",
+    "main.css": "/my-portfolio/static/css/main.9c183199.css",
+    "main.js": "/my-portfolio/static/js/main.eae54e7d.js",
+    "static/media/math-academy.png": "/my-portfolio/static/media/math-academy.03294822da36a5357a8c.png",
     "static/media/profile.jpg": "/my-portfolio/static/media/profile.ffb220e74275ad90d363.jpg",
-    "static/media/ged.svg": "/my-portfolio/static/media/ged.d5fecdf2ced9dc1ae847c046e2f0935b.svg",
+    "static/media/archives.svg": "/my-portfolio/static/media/archives.40ffe80fb982c50fd000bc86b36bdee4.svg",
     "static/media/ocr.svg": "/my-portfolio/static/media/ocr.b94e91362b3cfe01911c6059613bb36b.svg",
     "static/media/erp.svg": "/my-portfolio/static/media/erp.315c541a681531850bf2f278a313d607.svg",
     "static/media/chatbot.svg": "/my-portfolio/static/media/chatbot.86a338660583da83b8d041e8db9db69a.svg",
     "index.html": "/my-portfolio/index.html",
     "static/media/logo.svg": "/my-portfolio/static/media/logo.8efcb8db9212b8f4817a875b2d37d0dc.svg",
-    "main.e8dee3bc.css.map": "/my-portfolio/static/css/main.e8dee3bc.css.map",
-    "main.04418bed.js.map": "/my-portfolio/static/js/main.04418bed.js.map"
+    "main.9c183199.css.map": "/my-portfolio/static/css/main.9c183199.css.map",
+    "main.eae54e7d.js.map": "/my-portfolio/static/js/main.eae54e7d.js.map"
   },
   "entrypoints": [
-    "static/css/main.e8dee3bc.css",
-    "static/js/main.04418bed.js"
+    "static/css/main.9c183199.css",
+    "static/js/main.eae54e7d.js"
   ]
 }
