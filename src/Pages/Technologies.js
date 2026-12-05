@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import TechSphere from "../Components/TechSphere";
+import TechIcon from "../Components/TechIcon";
 import { techStackDetails } from "../Details";
 import { useLanguage } from "../i18n/LanguageContext";
 
@@ -66,12 +67,10 @@ function Technologies() {
               {items.map(({ name, img }) => (
                 <div key={name} className="tech-item">
                   <div className="group flex flex-col items-center text-center rounded-xl p-2 transition duration-300 hover:-translate-y-1.5 hover:bg-white/80 dark:hover:bg-white/5">
-                    <img
+                    <TechIcon
+                      name={name}
+                      img={img}
                       className="h-10 w-10 md:h-12 md:w-12 transition duration-300 group-hover:scale-110 group-hover:rotate-6"
-                      src={img}
-                      alt=""
-                      loading="lazy"
-                      onError={(e) => (e.currentTarget.style.visibility = "hidden")}
                     />
                     <span className="text-content text-xs pt-2 transition group-hover:text-sky-500">{name}</span>
                   </div>

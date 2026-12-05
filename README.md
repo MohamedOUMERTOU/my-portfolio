@@ -1,6 +1,6 @@
-# OUMERTOU Mohamed — Developer Portfolio
+# Mohamed OUMERTOU — Developer Portfolio
 
-Personal portfolio of **OUMERTOU Mohamed**, Full Stack Software Engineer working with Java / Spring Boot, React and TypeScript, Python, REST APIs, SQL databases, Docker and CI/CD.
+Personal portfolio of **Mohamed OUMERTOU**, Full Stack Software Engineer working with Java / Spring Boot, Angular, React and TypeScript, Python, REST APIs, SQL databases, Docker and CI/CD. Available for remote freelance work.
 
 **Live site:** https://mohamedoumertou.github.io/my-portfolio/
 

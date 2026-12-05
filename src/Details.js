@@ -9,7 +9,8 @@ import profile from "./assets/profile.jpg";
 import erpImage from "./assets/projects/erp.svg";
 import ocrImage from "./assets/projects/ocr.svg";
 import chatbotImage from "./assets/projects/chatbot.svg";
-import gedImage from "./assets/projects/ged.svg";
+import archivesImage from "./assets/projects/archives.svg";
+import mathAcademyImage from "./assets/projects/math-academy.png";
 
 // Devicon CDN for tech stack icons
 const icon = (name, variant = "original") =>
@@ -22,18 +23,18 @@ export const logos = {
 
 // Personal details
 export const personalDetails = {
-  name: "OUMERTOU Mohamed",
+  name: "Mohamed OUMERTOU",
   tagline: {
-    en: "Full Stack Software Engineer · Java / Spring Boot & React",
-    fr: "Ingénieur Full Stack · Java / Spring Boot & React",
+    en: "Full Stack Software Engineer · Java / Spring Boot, Angular & React",
+    fr: "Ingénieur Full Stack · Java / Spring Boot, Angular & React",
   },
   // Roles typed one after another in the home hero
   roles: {
-    en: ["Full Stack Software Engineer", "Java & Spring Boot", "React & TypeScript", "Applied AI & local LLMs"],
-    fr: ["Ingénieur Full Stack", "Java & Spring Boot", "React & TypeScript", "IA appliquée & LLM locaux"],
+    en: ["Full Stack Software Engineer", "Java & Spring Boot", "Angular & TypeScript", "React & TypeScript", "Applied AI & local LLMs"],
+    fr: ["Ingénieur Full Stack", "Java & Spring Boot", "Angular & TypeScript", "React & TypeScript", "IA appliquée & LLM locaux"],
   },
   // Core technologies listed in the home hero
-  coreStack: ["Java", "Spring Boot", "React", "TypeScript", "Python", "SQL", "Docker"],
+  coreStack: ["Java", "Spring Boot", "Angular", "React", "TypeScript", "Python", "SQL", "Docker"],
   yearsOfExperience: 4,
   img: profile,
   // CV per language, in the public folder (set cv to null to hide the "Download CV" button)
@@ -169,6 +170,7 @@ export const techStackDetails = [
       { name: "Django", img: icon("django", "plain") },
       { name: "FastAPI", img: icon("fastapi") },
       { name: "Node.js", img: icon("nodejs") },
+      { name: "Keycloak", img: null }, // no devicon: shown as a lettered tile
     ],
   },
   {
@@ -177,6 +179,7 @@ export const techStackDetails = [
       { name: "Oracle", img: icon("oracle") },
       { name: "PostgreSQL", img: icon("postgresql") },
       { name: "MySQL", img: icon("mysql") },
+      { name: "Flyway", img: icon("flyway") },
     ],
   },
   {
@@ -185,6 +188,7 @@ export const techStackDetails = [
       { name: "Docker", img: icon("docker") },
       { name: "Nginx", img: icon("nginx") },
       { name: "GitHub Actions", img: icon("githubactions") },
+      { name: "MinIO", img: null }, // no devicon
     ],
   },
   {
@@ -197,6 +201,7 @@ export const techStackDetails = [
       { name: "SonarQube", img: icon("sonarqube") },
       { name: "Playwright", img: icon("playwright") },
       { name: "Cucumber", img: icon("cucumber", "plain") },
+      { name: "Testcontainers", img: null }, // no devicon
       { name: "Ollama", img: icon("ollama") },
       { name: "n8n", img: icon("n8n") },
     ],
@@ -205,40 +210,72 @@ export const techStackDetails = [
 
 // Projects
 // Optional fields: context, features, contribution, previewLink, githubLink.
-// Images are illustrations (not screenshots) and are labelled as such on the cards.
+// Images are labelled "Illustration" on the cards, unless `screenshot: true` marks a real screenshot.
+const personalProject = { en: "Personal project", fr: "Projet personnel" };
+
 export const projectDetails = [
   {
-    title: {
-      en: "Electronic Document Management (EDM)",
-      fr: "Gestion Électronique des Documents (GED)",
-    },
-    context: "ORSYS",
-    image: gedImage,
+    title: { en: "GED Archives", fr: "GED Archives" },
+    context: personalProject,
+    image: archivesImage,
     description: {
-      en: "Web platform to digitize, store, organize and search business documents.",
-      fr: "Plateforme web pour numériser, stocker, classer et rechercher les documents métier.",
+      en: "Paper and digital archive management for multiple companies.",
+      fr: "Gestion des archives papier et numériques pour plusieurs sociétés.",
     },
     features: {
       en: [
-        "Folder tree and document versioning",
-        "Metadata and full-text search",
-        "Validation workflow",
-        "User roles and access rights",
-        "Files kept in object storage (MinIO)",
+        "Classification plan and retention schedules",
+        "Disposal workflow with four-eyes approval, and legal holds",
+        "OCR search in French, Arabic and English (Tesseract)",
+        "Hash-chained audit log",
+        "Nightly backups",
       ],
       fr: [
-        "Arborescence de dossiers et versionnage des documents",
-        "Métadonnées et recherche plein texte",
-        "Circuit de validation",
-        "Gestion des rôles et droits d'accès",
-        "Stockage objet des fichiers (MinIO)",
+        "Plan de classement et calendriers de conservation",
+        "Circuit d'élimination avec double validation (quatre yeux) et gels juridiques",
+        "Recherche OCR en français, arabe et anglais (Tesseract)",
+        "Journal d'audit chaîné par hachage",
+        "Sauvegardes nocturnes",
       ],
     },
     contribution: {
-      en: "Full stack development: React frontend and Spring Boot backend.",
-      fr: "Développement full stack : frontend React et backend Spring Boot.",
+      en: "Designed and built the whole application: Spring Boot backend, React frontend and Docker setup.",
+      fr: "Conception et développement de toute l'application : backend Spring Boot, frontend React et mise en place Docker.",
     },
-    techstack: "React, Spring Boot, PostgreSQL, MinIO, Docker, Nginx",
+    techstack: "Java 25, Spring Boot, PostgreSQL, Flyway, React 19, TypeScript, MinIO, Docker, JWT",
+    githubLink: "https://github.com/MohamedOUMERTOU/ARCHIVEMANAGING",
+  },
+  {
+    title: { en: "Math Academy", fr: "Math Academy" },
+    context: personalProject,
+    image: mathAcademyImage,
+    screenshot: true,
+    description: {
+      en: "Learning platform for a private math school following the Moroccan curriculum.",
+      fr: "Plateforme d'apprentissage pour une école privée de mathématiques, conforme au programme marocain.",
+    },
+    features: {
+      en: [
+        "Programmes and lessons with KaTeX formulas",
+        "Auto-graded quizzes, exercises and mock exams",
+        "Teacher approval workflow",
+        "Admin, Teacher and Student roles",
+        "French, English and Arabic (RTL) interface",
+      ],
+      fr: [
+        "Programmes et leçons avec formules KaTeX",
+        "Quiz, exercices et examens blancs corrigés automatiquement",
+        "Circuit de validation par les enseignants",
+        "Rôles Administrateur, Enseignant et Élève",
+        "Interface en français, anglais et arabe (RTL)",
+      ],
+    },
+    contribution: {
+      en: "Designed and built the whole platform: Spring Boot backend, React frontend, Keycloak security and Playwright tests.",
+      fr: "Conception et développement de toute la plateforme : backend Spring Boot, frontend React, sécurité Keycloak et tests Playwright.",
+    },
+    techstack: "Java 21, Spring Boot 3.5, Spring Security, PostgreSQL, Keycloak, React 19, TypeScript, Docker, Playwright",
+    githubLink: "https://github.com/MohamedOUMERTOU/math-academy",
   },
   {
     title: { en: "Insurance Management ERP", fr: "ERP de gestion des assurances" },
@@ -250,14 +287,12 @@ export const projectDetails = [
     },
     features: {
       en: [
-        "Modular backend architecture",
-        "Data access with Spring Data JPA / Hibernate",
+        "Modular backend architecture with Spring Data JPA / Hibernate",
         "Validation, exception handling and standardized HTTP responses",
         "Oracle database with PL/SQL",
       ],
       fr: [
-        "Architecture backend modulaire",
-        "Accès aux données via Spring Data JPA / Hibernate",
+        "Architecture backend modulaire avec Spring Data JPA / Hibernate",
         "Validation, gestion des exceptions et réponses HTTP standardisées",
         "Base de données Oracle avec PL/SQL",
       ],
@@ -273,19 +308,17 @@ export const projectDetails = [
     context: "ORSYS",
     image: ocrImage,
     description: {
-      en: "Local pipeline that uses AI vision models to extract structured data (JSON) from insurance documents, with no cloud dependency.",
-      fr: "Pipeline local utilisant des modèles de vision IA pour extraire automatiquement des données structurées (JSON) depuis des documents d'assurance, sans dépendance au cloud.",
+      en: "Local document extraction pipeline built on AI vision models.",
+      fr: "Pipeline local d'extraction de documents basé sur des modèles de vision IA.",
     },
     features: {
       en: [
-        "Processing flow: file → base64 → prompt → API → JSON",
+        "Automatically extracts structured JSON data from insurance documents",
         "Vision models served locally with Ollama: no data sent to the cloud",
-        "Structured JSON output from insurance documents",
       ],
       fr: [
-        "Flux de traitement : fichier → base64 → prompt → API → JSON",
+        "Extraction automatique de données structurées (JSON) depuis des documents d'assurance",
         "Modèles vision servis en local avec Ollama : aucune donnée envoyée dans le cloud",
-        "Sortie JSON structurée à partir de documents d'assurance",
       ],
     },
     contribution: {
@@ -321,8 +354,6 @@ export const projectDetails = [
     techstack: "Python, Django, Rasa, NLU/NLP",
   },
 ];
-// None of these projects has a public repository or live demo; add githubLink / previewLink
-// to a project above when one exists and the card will show it.
 
 // Contact details
 export const contactDetails = {

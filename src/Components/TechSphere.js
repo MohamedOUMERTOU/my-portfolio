@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import TechIcon from "./TechIcon";
 
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
@@ -113,7 +114,7 @@ function TechSphere({ items, label }) {
           className="absolute left-1/2 top-1/2 flex flex-col items-center will-change-transform"
         >
           <div className="flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-2xl border border-white/60 dark:border-white/10 bg-white/80 dark:bg-dark-card/80 shadow-lg shadow-purple-500/10 backdrop-blur">
-            <img src={img} alt="" draggable="false" className="h-7 w-7 md:h-8 md:w-8" onError={(e) => (e.currentTarget.style.visibility = "hidden")} />
+            <TechIcon name={name} img={img} className="h-7 w-7 md:h-8 md:w-8" />
           </div>
           <span className="mt-1 whitespace-nowrap text-[10px] md:text-xs font-medium text-dark-heading dark:text-light-heading">
             {name}
