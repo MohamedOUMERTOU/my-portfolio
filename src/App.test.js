@@ -65,3 +65,9 @@ test("download CV link matches the selected language", async () => {
   await userEvent.click(screen.getAllByRole("button", { name: "Passer en français" })[0]);
   expect(screen.getByRole("link", { name: /Télécharger mon CV/ })).toHaveAttribute("href", expect.stringMatching(/-FR\.pdf$/));
 });
+
+test("home page lists the four freelance services", () => {
+  renderAt("/");
+  const section = screen.getByRole("region", { name: "What I can do for you" });
+  expect(within(section).getAllByRole("listitem")).toHaveLength(4);
+});
