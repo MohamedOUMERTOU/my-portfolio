@@ -12,7 +12,7 @@ const navItems = [
 ];
 
 const linkClass = ({ isActive }) =>
-  `block rounded-full px-4 py-2 text-sm font-medium transition ${
+  `block whitespace-nowrap rounded-full px-4 lg:px-3 2xl:px-4 py-2 text-sm font-medium transition ${
     isActive
       ? "bg-gradient text-white shadow-md shadow-purple-500/30"
       : "text-dark-content dark:text-light-content hover:text-dark-heading dark:hover:text-white hover:bg-slate-100 dark:hover:bg-dark-card"
@@ -88,10 +88,10 @@ function Header() {
           : "bg-transparent border-b border-transparent"
       }`}
     >
-      <div className="container mx-auto max-width flex items-center justify-between py-3 md:py-4">
+      <div className="container mx-auto max-width flex items-center justify-between gap-4 py-3 md:py-4">
         <NavLink to="/" onClick={closeMenu} className="flex items-center gap-3" aria-label={`${personalDetails.name} — ${t("nav.home")}`}>
           <img className="h-10 w-10 md:h-11 md:w-11" src={logos.logogradient} alt="" width="44" height="44" />
-          <span className="font-heading font-bold tracking-tight text-gradient text-lg hidden sm:inline">
+          <span className="font-heading font-bold tracking-tight text-gradient text-lg whitespace-nowrap hidden sm:inline lg:hidden xl:inline">
             {personalDetails.name}
           </span>
         </NavLink>
