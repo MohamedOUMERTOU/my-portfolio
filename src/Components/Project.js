@@ -7,7 +7,7 @@ const linkClass =
 
 const labelClass = "text-xs font-semibold uppercase tracking-wider text-dark-heading dark:text-light-heading";
 
-function Project({ index, title, context, image, description, features, contribution, techstack, previewLink, githubLink }) {
+function Project({ index, title, context, image, screenshot, description, features, contribution, techstack, previewLink, githubLink }) {
   const { t, tr } = useLanguage();
   const number = String(index + 1).padStart(2, "0");
   const name = tr(title);
@@ -20,9 +20,9 @@ function Project({ index, title, context, image, description, features, contribu
         <figure className="depth-1 relative overflow-hidden rounded-xl bg-slate-100 dark:bg-dark-mode">
           {image && (
             <img
-              className="aspect-video w-full object-cover"
+              className={`aspect-video w-full object-cover ${screenshot ? "object-top" : ""}`}
               src={image}
-              alt={`${t("projects.illustrationOf")} ${name}`}
+              alt={`${t(screenshot ? "projects.screenshotOf" : "projects.illustrationOf")} ${name}`}
               width="800"
               height="450"
               loading="lazy"
@@ -31,7 +31,7 @@ function Project({ index, title, context, image, description, features, contribu
           <span className="absolute right-3 top-2 font-heading text-4xl font-extrabold text-white/80 drop-shadow-lg" aria-hidden="true">
             {number}
           </span>
-          {image && (
+          {image && !screenshot && (
             <figcaption className="absolute bottom-2 left-2 rounded-md bg-black/50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/90">
               {t("projects.illustration")}
             </figcaption>

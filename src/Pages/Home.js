@@ -47,6 +47,14 @@ const primaryButton =
 const secondaryButton =
   "glass inline-flex items-center gap-2 rounded-xl px-7 py-3 font-semibold text-dark-heading dark:text-light-heading transition hover:-translate-y-0.5";
 
+// "What I can do for you" cards: texts live in translations (services.<key>, services.<key>Text)
+const services = [
+  { key: "frontend", icon: "M3 4h18a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm1 5v9h16V9H4Zm1-3v1h2V6H5Zm3 0v1h2V6H8Z" },
+  { key: "backend", icon: "M4 3h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm0 10h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1Zm3-8v2h2V5H7Zm0 10v2h2v-2H7Z" },
+  { key: "maintenance", icon: "M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm-1.2 13.6 6.4-6.4-1.4-1.4-5 5-2.4-2.4-1.4 1.4 3.8 3.8Z" },
+  { key: "ai", icon: "M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2Z" },
+];
+
 // Code tags placed around the portrait
 const chips = [
   { label: "<React />", className: "-left-10 md:-left-16 top-6" },
@@ -95,10 +103,8 @@ function Home() {
   }, []);
 
   return (
-    <main
-      ref={pageRef}
-      className="container mx-auto max-width min-h-[calc(100vh-5rem)] flex flex-col-reverse md:flex-row items-center justify-center md:justify-between gap-16 pt-16 md:pt-0 pb-16"
-    >
+    <main ref={pageRef} className="container mx-auto max-width pb-16">
+      <section className="min-h-[calc(100vh-5rem)] flex flex-col-reverse md:flex-row items-center justify-center md:justify-between gap-16 pt-16 md:pt-0 pb-12">
       <div className="max-w-2xl">
         {openToWork && (
           <span className="hero-reveal glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium text-dark-heading dark:text-light-heading">
@@ -197,6 +203,29 @@ function Home() {
           ))}
         </div>
       </div>
+      </section>
+
+      <section id="services" aria-labelledby="services-title" className="pt-4">
+        <h2 id="services-title" className="section-title">
+          {t("services.title")}
+        </h2>
+        <p className="text-content pt-3 lg:max-w-2xl">{t("services.subtitle")}</p>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 pt-8">
+          {services.map(({ key, icon }) => (
+            <li key={key} className="glass rounded-2xl p-6 shadow-lg shadow-slate-200/60 dark:shadow-black/40">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient">
+                <svg className="h-6 w-6 fill-white" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d={icon} />
+                </svg>
+              </div>
+              <h3 className="pt-4 font-heading text-lg font-semibold text-dark-heading dark:text-light-heading">
+                {t(`services.${key}`)}
+              </h3>
+              <p className="text-content pt-2 text-sm">{t(`services.${key}Text`)}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
     </main>
   );
 }
